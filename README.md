@@ -96,6 +96,7 @@ The Purdue chart above shows **where** the work happens. This shows **how**: the
 
 Anonymized.
 
+- Found campus access switches sending nearly all uploads through one of their two 25G uplinks, with every port healthy and no alarm. Cause: a source MAC hash on a routed uplink. Changed it by script through Catalyst Center, one switch at a time, with automatic rollback armed. Longest interruption: one second. [How](playbooks/two-links-one-in-use.md).
 - Moved 25 security groups and 9 contracts from ISE to Catalyst Center Group-Based Access Control with zero failures.
 - Upgraded a Catalyst Center cluster through 2.3.7 and on to 3.2.3 in one overnight window.
 - Proved that stalled uploads blamed on the network came from a saturated 10G cloud circuit, by matching controller interface history against the carrier's graphs. A larger circuit was approved the same day.
@@ -113,6 +114,7 @@ Anonymized.
 | Change window tomorrow. Is ISE healthy? | [ise-health-audit](https://github.com/a-ayrapetov/ise-health-audit) | Nodes down, missing admin HA, system and trusted certificates expired or expiring within 30 and 60 days |
 | "Did anyone touch the switches since the last approved state?" | [cisco-config-drift](https://github.com/a-ayrapetov/cisco-config-drift) | A baseline of every running-config and a clean diff of anything changed outside change control |
 | "The network is slow" or a port keeps flapping | [cisco-interface-health](https://github.com/a-ayrapetov/cisco-interface-health) | Ports ranked by urgency: err-disabled, CRC, duplex mismatch, drops, resets, each with the likely cause and the next step |
+| Two uplinks, and you suspect only one is working | [ifbalance](https://github.com/a-ayrapetov/cisco-interface-health#is-the-port-channel-using-both-links), part of cisco-interface-health | What each link of every port-channel really sent, from two saved captures: balanced, uneven, one link, or too quiet to judge |
 | New site handover, or audit prep | [ios-hardening-audit](https://github.com/a-ayrapetov/ios-hardening-audit) | Every hardening gap per device with severity, the evidence line and the exact fix |
 | A new or inherited Windows machine | [win-security-posture-audit](https://github.com/a-ayrapetov/win-security-posture-audit) | TPM, Secure Boot, Defender, BitLocker, firewall, startup items, drivers and hardware health in one report, plus a fix plan it does not apply |
 
@@ -143,6 +145,7 @@ How the work is run, written from the same engagements with no customer in them.
 | [Closed-mode MAB, one site at a time](playbooks/closed-mode-mab-site-rollout.md) | You are closing access ports for devices that cannot do 802.1X |
 | [NDR alarm noise reduction loop](playbooks/ndr-alarm-noise-reduction-loop.md) | Your flow analytics platform alarms all day and nobody looks any more |
 | [Production change by script](playbooks/gated-production-change.md) | A change has to reach a production device and the way back must be ready before the first line goes in |
+| [Two links, one in use](playbooks/two-links-one-in-use.md) | A port-channel is up and clean and still slower than it should be |
 | [The script contract](playbooks/script-contract.md) | You write automation that someone else runs on a host you cannot reach |
 | [Two sources and a proof](playbooks/two-sources-and-a-proof.md) | Someone asks "how much", "where" or "who" about a network and the answer will drive a decision |
 
